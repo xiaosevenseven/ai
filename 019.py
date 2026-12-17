@@ -1,6 +1,14 @@
-tags = ["python", "rag", "agent"]
+import json
 
-last_tag = tags.pop()
+json_text = """
+[
+  {"id": 1, "title": "Python 入门"},
+  {"id": 2, "title": "RAG 入门"}
+]
+"""
 
-print(last_tag)
-print(tags)
+documents = json.loads(json_text)
+
+print(type(documents))
+print(len(documents))
+print(documents[0]["title"])

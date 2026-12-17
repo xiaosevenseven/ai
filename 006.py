@@ -1,14 +1,16 @@
-total = 17
-batch_size = 5
+from pathlib import Path
 
-print(total + batch_size)
-print(total - batch_size)
-print(total * batch_size)
+BASE_DIR = Path(__file__).resolve().parent
+file_path = BASE_DIR / "practice_day2" / "note.txt"
 
-print(total / batch_size)
-# 向下取整法
-print(total // batch_size)
-print(total % batch_size)
+file_path.parent.mkdir(parents=True, exist_ok=True)
 
-# 幂运算
-print(2 ** 3)
+text = "今天开始学习文件读写。\n"
+
+written = file_path.write_text(
+    text,
+    encoding="utf-8",
+)
+
+print(f"写入位置：{file_path}")
+print(f"写入字符数：{written}")

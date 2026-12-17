@@ -1,13 +1,15 @@
-original = {
-    "title": "Python 入门",
-    "tags": ["python"],
-}
+def normalize_title(title):
+    cleaned = title.strip()
 
-# 只能复制外层字段，内层字段还是共享的
-copied = original.copy()
+    if not cleaned:
+        raise ValueError("标题不能为空。")
 
-copied["title"] = "新的标题"
-copied["tags"].append("rag")
+    return cleaned
 
-print(original["title"])
-print(original["tags"])
+
+try:
+    result = normalize_title("   ")
+except ValueError as exc:
+    print(f"无法新增文档：{exc}")
+else:
+    print(result)

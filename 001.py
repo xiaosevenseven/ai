@@ -1,4 +1,6 @@
-# 这是一条注释，用来说明代码的作用。
-print("你好，Python！")
+from pathlib import Path
 
-print("本周目标：完成文档信息管理器。")
+file_path = Path("data") / "documents.txt"
+
+print(file_path)
+print(type(file_path))

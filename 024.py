@@ -1,8 +1,6 @@
-document = {
-    "id": 1,
-    "title": "Python 入门",
-}
-
-# 读取可能不存在的字段时，使用 .get()：
-print(document.get("source"))
-print(document.get("source", "未知来源"))
+try:
+    print("步骤 1")
+    number = int("abc")
+    print("步骤 2")
+except ValueError:
+    print("进入异常处理")

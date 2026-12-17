@@ -1,6 +1,8 @@
-summary = ("python", 3)
-
-tag, count = summary
-
-print(tag)
-print(count)
+try:
+    number = int("12")
+except ValueError:
+    print("转换失败")
+else:
+    print(f"转换成功：{number}")
+finally:
+    print("本次转换流程结束")

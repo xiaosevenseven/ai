@@ -1,18 +1,13 @@
-documents = [
-    {
-        "title": "Python 入门",
-        "tags": ["python", "ai"],
-    },
-    {
-        "title": "RAG 入门",
-        "tags": ["rag", "ai"],
-    },
-]
+def normalize_keyword(keyword):
+    cleaned = keyword.strip().casefold()
 
-counts = {}
+    if not cleaned:
+        raise ValueError("搜索词不能为空。")
 
-for document in documents:
-    for tag in document["tags"]:
-        counts[tag] = counts.get(tag, 0) + 1
+    return cleaned
 
-print(counts)
+
+try:
+    keyword = normalize_keyword("   ")
+except ValueError as exc:
+    print(exc)

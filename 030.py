@@ -1,6 +1,17 @@
+def validate_title(title):
+    if not title.strip():
+        raise ValueError("标题不能为空。")
 
-titles = ["Python 入门", "RAG 入门"]
 
-# 如果既需要元素，又需要展示序号，可以使用 enumerate()
-for number, title in enumerate(titles, start=1):
-    print(f"{number}. {title}")
+def create_document(title):
+    validate_title(title)
+
+    return {
+        "title": title.strip(),
+    }
+
+
+try:
+    document = create_document("   ")
+except ValueError as exc:
+    print(f"界面提示：{exc}")

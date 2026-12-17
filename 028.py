@@ -1,9 +1,8 @@
-# 集合适合表示不重复的元素，以及快速判断“有没有”。
-tags = {"python", "rag", "python"}
+def bad_function():
+    try:
+        raise ValueError("真正的错误")
+    finally:
+        return "看起来成功了"
 
-print(len(tags))
-print("python" in tags)
 
-tags.add("agent")
-
-print(sorted(tags))
+print(bad_function())

@@ -1,6 +1,15 @@
-tags = ["rag", "python", "agent"]
+import json
 
-ordered_tags = sorted(tags)
+data = {
+    "id": 1,
+    "title": "Python 入门",
+    "tags": ["python", "基础"],
+}
 
-print(ordered_tags)
-print(tags)
+text = json.dumps(
+    data,
+    ensure_ascii=False,
+    indent=2,
+)
+
+print(text)

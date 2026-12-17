@@ -1,5 +1,14 @@
-raw_title = "  Python 入门  "
-clean_title = raw_title.strip()
+from pathlib import Path
 
-print(f"原始标题：[{raw_title}]")
-print(f"清理标题：[{clean_title}]")
+BASE_DIR = Path(__file__).resolve().parent
+file_path = BASE_DIR / "practice_day2" / "mode_write.txt"
+
+file_path.parent.mkdir(parents=True, exist_ok=True)
+file_path.write_text("原来的内容", encoding="utf-8")
+
+with file_path.open("w", encoding="utf-8") as file:
+    pass
+
+content = file_path.read_text(encoding="utf-8")
+
+print(repr(content))

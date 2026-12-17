@@ -1,9 +1,12 @@
-title = "Python 入门"
-keyword = "PYTHON"
+from pathlib import Path
 
-normalized_title = title.casefold()
-normalized_keyword = keyword.casefold()
+BASE_DIR = Path(__file__).resolve().parent
+file_path = BASE_DIR / "practice_day2" / "append_no_newline.txt"
 
-print(normalized_title)
-print(normalized_keyword)
-print(normalized_keyword in normalized_title)
+file_path.parent.mkdir(parents=True, exist_ok=True)
+file_path.write_text("第一条", encoding="utf-8")
+
+with file_path.open("a", encoding="utf-8") as file:
+    file.write("第二条")
+
+print(file_path.read_text(encoding="utf-8"))

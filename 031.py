@@ -1,7 +1,15 @@
-tag_counts = {
-    "python": 3,
-    "rag": 2,
-}
+import json
 
-for tag, count in tag_counts.items():
-    print(f"{tag}: {count}")
+
+def parse_config(text):
+    try:
+        return json.loads(text)
+    except json.JSONDecodeError as exc:
+        raise ValueError("配置内容不是合法 JSON。") from exc
+
+
+try:
+    parse_config("{")
+except ValueError as exc:
+    print(exc)
+    print(type(exc.__cause__).__name__)

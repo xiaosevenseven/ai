@@ -1,3 +1,13 @@
-count_text = input("请输入文档数量，例如 3：")
+from pathlib import Path
 
-print(type(count_text))
+BASE_DIR = Path(__file__).resolve().parent
+file_path = BASE_DIR / "practice_day2" / "empty.txt"
+
+file_path.parent.mkdir(parents=True, exist_ok=True)
+file_path.write_text("", encoding="utf-8")
+
+content = file_path.read_text(encoding="utf-8")
+
+print(file_path.exists())
+print(content == "")
+print(len(content))

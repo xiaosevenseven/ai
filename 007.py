@@ -1,8 +1,14 @@
-total = 17
-batch_size = 5
+from pathlib import Path
 
-full_batches = total // batch_size
-remaining = total % batch_size
+BASE_DIR = Path(__file__).resolve().parent
+file_path = BASE_DIR / "practice_day2" / "overwrite.txt"
 
-print(full_batches)
-print(remaining)
+file_path.parent.mkdir(parents=True, exist_ok=True)
+
+file_path.write_text("第一版内容", encoding="utf-8")
+# 覆盖内容
+file_path.write_text("第二版内容", encoding="utf-8")
+
+result = file_path.read_text(encoding="utf-8")
+
+print(result)

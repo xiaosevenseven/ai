@@ -1,9 +1,8 @@
-document = {
-    "id": 1,
-    "title": "Python 入门",
-}
+raw_value = "abc"
 
-document["title"] = "Python 基础教程"
-document["source"] = "个人笔记"
-
-print(document)
+try:
+    number = int(raw_value)
+    print(f"转换成功：{number}")
+except ValueError as exc:
+    print("请输入能够转换成整数的文本。")
+    print(f"错误详情：{exc}")
