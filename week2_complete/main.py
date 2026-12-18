@@ -1,11 +1,18 @@
 import logging
 from pathlib import Path
 
-import console_ui
-import reporting
-from document_manager import DocumentManager
-from document_store import DataFormatError, DocumentStore
-from logging_config import configure_logging
+if __package__:
+    from . import console_ui, reporting
+    from .document_manager import DocumentManager
+    from .document_store import DataFormatError, DocumentStore
+    from .logging_config import configure_logging
+else:
+    # 支持直接运行 python week2_complete/main.py。
+    import console_ui
+    import reporting
+    from document_manager import DocumentManager
+    from document_store import DataFormatError, DocumentStore
+    from logging_config import configure_logging
 
 
 BASE_DIR = Path(__file__).resolve().parent
@@ -23,7 +30,6 @@ def main():
         store = DocumentStore(
             BASE_DIR / "data" / "documents.json"
         )
-        print(store.path)
         manager = DocumentManager(store)
 
     except (DataFormatError, OSError) as exc:

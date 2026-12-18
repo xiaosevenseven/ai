@@ -55,10 +55,8 @@ class DocumentStore:
         self.path = Path(file_path)
 
     def load(self):
-        print("123")
         try:
             text = self.path.read_text(encoding="utf-8")
-            print("text", text)
         except FileNotFoundError:
             logger.info("data_file_missing")
             return []
@@ -73,7 +71,7 @@ class DocumentStore:
                 f"第 {exc.colno} 列"
             )
             raise DataFormatError(message) from exc
-        print("documents", documents)
+
         validate_documents(documents)
 
         logger.info("documents_loaded count=%d", len(documents), )

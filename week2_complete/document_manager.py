@@ -14,11 +14,13 @@ def parse_tag(raw_tags):
             tags.append(tag)
             seen.add(tag)
 
+    return tags
+
 
 class DocumentManager:
-    def __init__(self, stroe):
-        self.stroe = stroe
-        self.documents = stroe.load()
+    def __init__(self, store):
+        self.store = store
+        self.documents = store.load()
 
     def add(self, title, raw_tags):
         title = title.strip()
@@ -40,8 +42,8 @@ class DocumentManager:
         candidate = self.documents.copy()
         candidate.append(document)
 
-        # 保存失败时会抛出错误，下面的切台切换不会执行
-        self.stroe.save(candidate)
+        # 保存成功后再更新内存中的文档列表。
+        self.store.save(candidate)
         self.documents = candidate
 
         logger.info("document_added id=%d", next_id)
