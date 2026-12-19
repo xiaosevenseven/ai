@@ -1,14 +1,23 @@
-from pathlib import Path
+from pydantic import BaseModel, ConfigDict, Field
 
-BASE_DIR = Path(__file__).resolve().parent
-file_path = BASE_DIR / "practice_day2" / "mode_write.txt"
 
-file_path.parent.mkdir(parents=True, exist_ok=True)
-file_path.write_text("原来的内容", encoding="utf-8")
+class Document(BaseModel):
+    model_config = ConfigDict(strict=True, extra="forbid")
 
-with file_path.open("w", encoding="utf-8") as file:
-    pass
+    id: int = Field(gt=0)
+    title: str
 
-content = file_path.read_text(encoding="utf-8")
 
-print(repr(content))
+class DocumentBatch(BaseModel):
+    documents: list[Document]
+
+
+batch = DocumentBatch.model_validate({
+    "documents": [
+        {"id": 1, "title": "Python"},
+        {"id": 2, "title": "RAG"},
+    ]
+})
+
+print(type(batch.documents[0]))
+print(batch.documents[0].title)

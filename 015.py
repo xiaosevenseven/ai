@@ -1,12 +1,21 @@
-from pathlib import Path
+from pydantic import BaseModel, ConfigDict, Field
 
-BASE_DIR = Path(__file__).resolve().parent
-file_path = BASE_DIR / "practice_day2" / "append_no_newline.txt"
 
-file_path.parent.mkdir(parents=True, exist_ok=True)
-file_path.write_text("第一条", encoding="utf-8")
+class DocumentCreate(BaseModel):
+    model_config = ConfigDict(extra="forbid")
 
-with file_path.open("a", encoding="utf-8") as file:
-    file.write("第二条")
+    title: str
 
-print(file_path.read_text(encoding="utf-8"))
+
+class Document(DocumentCreate):
+    id: int = Field(gt=0)
+
+
+request = DocumentCreate(title="Python")
+
+data = request.model_dump()
+data["id"] = 1
+
+document = Document.model_validate(data)
+
+print(document)

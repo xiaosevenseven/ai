@@ -1,22 +1,21 @@
-from pathlib import Path
+from pydantic import BaseModel, Field, ValidationError
 
-BASE_DIR = Path(__file__).resolve().parent
-file_path = BASE_DIR / "practice_day2" / "read_demo.txt"
 
-file_path.parent.mkdir(parents=True, exist_ok=True)
+class Document(BaseModel):
+    id: int = Field(gt=0)
+    title: str = Field(min_length=1, max_length=100)
+    tags: list[str] = Field(default_factory=list, max_length=10)
 
-file_path.write_text(
-    "第一行\n第二行\n",
-    encoding="utf-8",
+
+document = Document(
+    id=1,
+    title="Python 入门",
 )
 
-content = file_path.read_text(
-    encoding="utf-8",
-)
+print(document.tags)
 
-print(content, end="")
-
-
-content = "第一行\n第二行\n"
-
-print(repr(content))
+try:
+    Document(id=0, title="")
+except ValidationError as exc:
+    for error in exc.errors():
+        print(error["loc"], error["type"])

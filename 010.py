@@ -1,13 +1,23 @@
-from pathlib import Path
+from pydantic import BaseModel, ConfigDict, Field, ValidationError
 
-BASE_DIR = Path(__file__).resolve().parent
-file_path = BASE_DIR / "practice_day2" / "empty.txt"
 
-file_path.parent.mkdir(parents=True, exist_ok=True)
-file_path.write_text("", encoding="utf-8")
+class StrictDocument(BaseModel):
+    model_config = ConfigDict(
+        strict=True,
+        extra="forbid",
+    )
 
-content = file_path.read_text(encoding="utf-8")
+    id: int = Field(gt=0)
+    title: str
 
-print(file_path.exists())
-print(content == "")
-print(len(content))
+
+for value in [3, "3", True, 3.5]:
+    try:
+        document = StrictDocument(
+            id=value,
+            title="Python",
+        )
+    except ValidationError:
+        print(repr(value), "被拒绝")
+    else:
+        print(repr(value), "通过")

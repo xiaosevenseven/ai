@@ -1,15 +1,21 @@
-from pathlib import Path
+from pydantic import BaseModel, ValidationError
 
-BASE_DIR = Path(__file__).resolve().parent
-file_path = BASE_DIR / "practice_day2" / "lines.txt"
 
-file_path.parent.mkdir(parents=True, exist_ok=True)
+class Input(BaseModel):
+    count: int
 
-file_path.write_text(
-    "  第一行有缩进  \n第二行\n最后一行",
-    encoding="utf-8",
-)
 
-with file_path.open("r", encoding="utf-8") as file:
-    for line in file:
-        print(repr(line))
+try:
+    Input(count="不是数字")
+except ValidationError as exc:
+    errors = exc.errors(
+        include_input=False,
+        include_context=False,
+        include_url=False,
+    )
+
+    for error in errors:
+        print({
+            "field": error["loc"],
+            "type": error["type"],
+        })

@@ -1,11 +1,20 @@
-from pathlib import Path
+def find_title(
+    titles: list[str],
+    keyword: str,
+) -> str | None:
+    for title in titles:
+        if keyword in title:
+            return title
 
-BASE_DIR = Path(__file__).resolve().parent
-file_path = BASE_DIR / "practice_day2" / "hello.txt"
+    return None
 
-file_path.parent.mkdir(parents=True, exist_ok=True)
-file_path.write_text("你好，Python！", encoding="utf-8")
 
-print(file_path.exists())
-print(file_path.is_file())
-print(file_path.is_dir())
+result = find_title(
+    ["Python 入门", "RAG 入门"],
+    "Java",
+)
+
+if result is None:
+    print("没有找到")
+else:
+    print(result.upper())

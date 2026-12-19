@@ -1,5 +1,8 @@
-from pathlib import Path
+def echo_title(title: str) -> str:
+    return title
 
-file_path = Path("data") / "reports" / "documents.txt"
 
-print(file_path)
+result = echo_title(123)
+
+print(result)
+print(type(result))

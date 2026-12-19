@@ -1,17 +1,14 @@
-from pathlib import Path
+from pydantic import BaseModel, ValidationError
 
-BASE_DIR = Path(__file__).resolve().parent
-file_path = BASE_DIR / "practice_day2" / "chinese.txt"
 
-file_path.parent.mkdir(parents=True, exist_ok=True)
+class LooseDocument(BaseModel):
+    id: int
 
-file_path.write_text(
-    "中文标题：Python 入门",
-    encoding="utf-8",
-)
 
-content = file_path.read_text(
-    encoding="utf-8",
-)
-
-print(content)
+for value in [3, "3", True, 3.5]:
+    try:
+        document = LooseDocument(id=value)
+    except ValidationError:
+        print(repr(value), "被拒绝")
+    else:
+        print(repr(value), "转换为", document.id)

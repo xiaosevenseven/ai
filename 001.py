@@ -1,6 +1,7 @@
-from pathlib import Path
+def normalize_title(title: str) -> str:
+    return title.strip()
 
-file_path = Path("data") / "documents.txt"
 
-print(file_path)
-print(type(file_path))
+result = normalize_title("  Python 入门  ")
+
+print(result)

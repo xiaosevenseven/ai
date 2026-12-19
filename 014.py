@@ -1,15 +1,37 @@
-from pathlib import Path
+from typing import Self
 
-BASE_DIR = Path(__file__).resolve().parent
-file_path = BASE_DIR / "practice_day2" / "mode_append.txt"
+from pydantic import (
+    BaseModel,
+    ValidationError,
+    model_validator,
+)
 
-file_path.parent.mkdir(parents=True, exist_ok=True)
 
-# 先建立确定的初始内容，便于重复运行这个 demo。
-file_path.write_text("第一条\n", encoding="utf-8")
+class Document(BaseModel):
+    id: int
+    title: str
 
-with file_path.open("a", encoding="utf-8") as file:
-    file.write("第二条\n")
-    file.write("第三条\n")
 
-print(file_path.read_text(encoding="utf-8"), end="")
+class DocumentBatch(BaseModel):
+    documents: list[Document]
+
+    @model_validator(mode="after")
+    def unique_ids(self) -> Self:
+        seen: set[int] = set()
+
+        for document in self.documents:
+            if document.id in seen:
+                raise ValueError("文档 ID 不能重复")
+
+            seen.add(document.id)
+
+        return self
+
+
+try:
+    DocumentBatch(documents=[
+        Document(id=1, title="A"),
+        Document(id=1, title="B"),
+    ])
+except ValidationError:
+    print("重复 ID 被拒绝")

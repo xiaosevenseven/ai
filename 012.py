@@ -1,12 +1,21 @@
-from pathlib import Path
+from pydantic import BaseModel, ValidationError, field_validator
 
-BASE_DIR = Path(__file__).resolve().parent
-file_path = BASE_DIR / "practice_day2" / "mode_read.txt"
 
-file_path.parent.mkdir(parents=True, exist_ok=True)
-file_path.write_text("已有内容", encoding="utf-8")
+class EvenNumber(BaseModel):
+    value: int
 
-with file_path.open("r", encoding="utf-8") as file:
-    content = file.read()
+    @field_validator("value", mode="after")
+    @classmethod
+    def must_be_even(cls, value: int) -> int:
+        if value % 2 != 0:
+            raise ValueError("必须是偶数")
 
-print(content)
+        return value
+
+
+print(EvenNumber(value=4))
+
+try:
+    EvenNumber(value=3)
+except ValidationError:
+    print("奇数被拒绝")
