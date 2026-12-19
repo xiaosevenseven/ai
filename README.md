@@ -59,4 +59,11 @@
 
 ## 4-5. HTTP 与异步编程
 
+| 类型 | 限制什么 |
+|---|---|
+| Connect timeout | 等待建立连接 |
+| Read timeout | 等待接收数据 |
+| Write timeout | 等待发送数据 |
+| Pool timeout | 等待从连接池获得连接 |
+
 ## 6-7. FastAPI、Redis 与 Docker
