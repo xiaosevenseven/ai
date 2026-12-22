@@ -1,7 +1,4 @@
-from typing import (
-    Annotated,
-    Self,
-)
+from typing import Annotated, Self
 
 from pydantic import (
     BaseModel,
@@ -15,10 +12,7 @@ from contracts import FetchResult
 
 PositiveId = Annotated[
     int,
-    Field(
-        strict=True,
-        gt=0,
-    ),
+    Field(strict=True, gt=0),
 ]
 
 
@@ -42,15 +36,12 @@ class BatchRequest(BaseModel):
             raise ValueError(
                 "document_ids 不允许重复"
             )
-
         return self
 
 
 class BatchResponse(BaseModel):
     items: list[FetchResult]
-
     success_count: int = Field(ge=0)
-
     failure_count: int = Field(ge=0)
 
 
@@ -59,5 +50,14 @@ class ErrorDetail(BaseModel):
     message: str
 
 
+class ValidationIssue(BaseModel):
+    loc: list[str | int]
+    code: str
+
+
 class ErrorResponse(BaseModel):
     detail: ErrorDetail
+    request_id: str
+    issues: list[ValidationIssue] = Field(
+        default_factory=list,
+    )
